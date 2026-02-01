@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Cosmic Planetarium</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0C4A6E',
+                        secondary: '#7C3AED',
+                        accent: '#14B8A6',
+                        accent2: '#F97316',
+                        dark: '#0A1929',
+                        darker: '#0F172A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                        brand: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-dark dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 transition-all duration-300 fixed-header-transparent" id="main-header">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white shadow-lg group-hover:animate-pulse-glow">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <span
+                        class="font-brand font-bold text-xl md:text-2xl tracking-tight dark:text-white text-primary uppercase">
+                        Cosmic<span class="text-accent">Dome</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center space-x-6">
+                    <a href="index.html" class="nav-link font-medium hover:text-accent transition-colors">Home</a>
+                    <a href="index-v2.html" class="nav-link font-medium hover:text-accent transition-colors">Home v2</a>
+                    <a href="shows-schedule.html"
+                        class="nav-link font-medium hover:text-accent transition-colors">Shows</a>
+                    <a href="visit-info.html" class="nav-link font-medium hover:text-accent transition-colors">Visit</a>
+                    <a href="education.html" class="nav-link font-medium hover:text-accent transition-colors">Learn</a>
+                    <a href="about.html" class="nav-link font-medium hover:text-accent transition-colors">About</a>
+                    <a href="dashboard-visitor.html"
+                        class="nav-link font-medium hover:text-accent transition-colors">Dashboard</a>
+                    <a href="login.html" class="nav-link font-medium hover:text-accent transition-colors">Login</a>
+                    <a href="register.html"
+                        class="nav-link font-medium hover:text-accent transition-colors">Register</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <button class="p-2 hover:text-accent transition-colors" aria-label="Search">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <a href="ticket-purchase.html" class="p-2 hover:text-accent transition-colors relative"
+                        aria-label="Cart">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-4 h-4 bg-accent2 text-white text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
+                    </a>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 hover:text-accent transition-colors"
+                        aria-label="Toggle Dark Mode">
+                        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    </button>
+
+                    <a href="ticket-purchase.html"
+                        class="btn-primary px-6 py-2.5 rounded-full text-white font-semibold text-sm shadow-lg shadow-secondary/30 hover:shadow-secondary/50 flex items-center gap-2">
+                        <span>Buy Tickets</span>
+                        <i data-lucide="ticket" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-800 dark:text-white">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-white dark:bg-slate-900 hidden flex flex-col p-6 animate-fade-in">
+        <div class="flex justify-end mb-8">
+            <button id="close-menu-btn" class="p-2">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-6 text-lg font-medium">
+            <a href="index.html" class="text-accent">Home</a>
+            <a href="index-v2.html">Home v2</a>
+            <a href="shows-schedule.html">Shows & Tickets</a>
+            <a href="visit-info.html">Plan Your Visit</a>
+            <a href="education.html">Education</a>
+            <a href="about.html">About Us</a>
+            <a href="dashboard-visitor.html">Dashboard</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+        <div class="mt-auto flex items-center justify-between pt-8 border-t dark:border-slate-800">
+            <button class="theme-toggle-mobile flex items-center gap-2">
+                <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                <span>Switch Theme</span>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- Hero -->
+    <section class="relative h-[60vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=2072&auto=format&fit=crop"
+                class="w-full h-full object-cover" alt="Telescope">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-secondary/80 mix-blend-multiply"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10 text-center text-white">
+            <h1 class="text-5xl md:text-7xl font-heading font-bold mb-6">Our Mission</h1>
+            <p class="text-xl md:text-2xl text-slate-100 max-w-2xl mx-auto font-light">
+                Inspiring wonder, curiosity, and a deeper understanding of our universe since 1985.
+            </p>
+        </div>
+    </section>
+
+    <!-- History / Story -->
+    <section class="py-20 bg-white dark:bg-darker">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1541873676-a18131494184?w=800&auto=format&fit=crop&q=60"
+                            class="rounded-3xl shadow-2xl relative z-10" alt="Planetarium construction">
+                        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-accent/20 rounded-full blur-3xl z-0">
+                        </div>
+                        <div class="absolute -top-10 -left-10 w-40 h-40 bg-secondary/20 rounded-full blur-3xl z-0">
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <span class="text-accent font-bold uppercase tracking-wider text-sm mb-2 block">Our Story</span>
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">40 Years of Stargazing</h2>
+                    <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <p>
+                            Founded in 1985 by a group of passionate astronomers and educators, the CosmicDome started
+                            as a small projector in a community center. Today, we are one of the region's premier
+                            science institutions.
+                        </p>
+                        <p>
+                            In 2015, we completed a major renovation, installing our signature 60-foot dome and an 8K
+                            digital projection system that allows us to simulate the universe with unprecedented
+                            accuracy.
+                        </p>
+                        <div class="border-l-4 border-secondary pl-6 italic text-slate-700 dark:text-slate-200 my-6">
+                            "Our goal is to make the cosmos accessible to everyone, regardless of age or background."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-16 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold font-heading mb-2 text-accent">50K+</div>
+                    <div class="text-sm opacity-80 uppercase tracking-widest">Annual Visitors</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold font-heading mb-2 text-accent">180</div>
+                    <div class="text-sm opacity-80 uppercase tracking-widest">Done Seats</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold font-heading mb-2 text-accent">8K</div>
+                    <div class="text-sm opacity-80 uppercase tracking-widest">Projection Res</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold font-heading mb-2 text-accent">150+</div>
+                    <div class="text-sm opacity-80 uppercase tracking-widest">Schools Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="py-20 bg-slate-50 dark:bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Meet the Explorers</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">The dedicated team behind the magic.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=60"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            alt="Dr. Sarah Johnson">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-xl mb-1">Dr. Sarah Johnson</h3>
+                        <p class="text-accent text-sm font-medium mb-4">Director & Astrophysicist</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Specializes in black hole research
+                            and science communication.</p>
+                        <div class="flex justify-center space-x-3 opacity-60">
+                            <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&auto=format&fit=crop&q=60"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            alt="Michael Chen">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-xl mb-1">Michael Chen</h3>
+                        <p class="text-accent text-sm font-medium mb-4">Head Educator</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Passionate about teaching kids the
+                            wonders of the solar system.</p>
+                        <div class="flex justify-center space-x-3 opacity-60">
+                            <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&auto=format&fit=crop&q=60"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            alt="Elena Rodriguez">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-bold text-xl mb-1">Elena Rodriguez</h3>
+                        <p class="text-accent text-sm font-medium mb-4">Operations Manager</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Ensures every visitor has a seamless
+                            and magical experience.</p>
+                        <div class="flex justify-center space-x-3 opacity-60">
+                            <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Section: Mission & Vision -->
+    <section class="py-20 bg-slate-50 dark:bg-dark border-t border-slate-200 dark:border-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-accent font-bold uppercase tracking-wider text-sm">Core Values</span>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mt-2 text-slate-900 dark:text-white">Our Mission
+                    Control</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-secondary to-accent mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div
+                        class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center text-accent mx-auto mb-6">
+                        <i data-lucide="telescope" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mb-4 text-slate-900 dark:text-white">Explore</h3>
+                    <p class="text-slate-600 dark:text-slate-400">To ignite curiosity about the universe through
+                        immersive storytelling and cutting-edge technology.</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-shadow transform md:-translate-y-4">
+                    <div
+                        class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center text-secondary mx-auto mb-6">
+                        <i data-lucide="book-open" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mb-4 text-slate-900 dark:text-white">Educate</h3>
+                    <p class="text-slate-600 dark:text-slate-400">To provide accessible, high-quality science education
+                        for students and learners of all ages.</p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div
+                        class="w-16 h-16 bg-accent2/10 rounded-full flex items-center justify-center text-accent2 mx-auto mb-6">
+                        <i data-lucide="heart" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mb-4 text-slate-900 dark:text-white">Inspire</h3>
+                    <p class="text-slate-600 dark:text-slate-400">To foster a sense of wonder and stewardship for our
+                        own planet within the vast cosmos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Section: Meet the Team -->
+    <section class="py-20 bg-white dark:bg-darker">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-secondary font-bold uppercase tracking-wider text-sm">The Crew</span>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mt-2 text-slate-900 dark:text-white">Mission
+                    Specialists</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team Member 1 -->
+                <div class="group text-center">
+                    <div
+                        class="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-4 border-slate-100 dark:border-slate-800 shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop"
+                            alt="Director"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Dr. Elena Rostova</h3>
+                    <p class="text-accent font-medium mb-2">Executive Director</p>
+                    <p class="text-sm text-slate-500 mb-4">Astrophysicist & former NASA researcher.</p>
+                    <div class="flex justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="#" class="text-slate-400 hover:text-accent"><i data-lucide="linkedin"
+                                class="w-4 h-4"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-accent"><i data-lucide="twitter"
+                                class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="group text-center">
+                    <div
+                        class="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-4 border-slate-100 dark:border-slate-800 shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop"
+                            alt="Tech Lead"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">James Chen</h3>
+                    <p class="text-secondary font-medium mb-2">Technical Director</p>
+                    <p class="text-sm text-slate-500 mb-4">Mastermind behind our 8K projection systems.</p>
+                    <div class="flex justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="#" class="text-slate-400 hover:text-secondary"><i data-lucide="linkedin"
+                                class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="group text-center">
+                    <div
+                        class="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-4 border-slate-100 dark:border-slate-800 shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop"
+                            alt="Education"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Sarah Miller</h3>
+                    <p class="text-accent2 font-medium mb-2">Education Coordinator</p>
+                    <p class="text-sm text-slate-500 mb-4">Leading our STEM outreach programs.</p>
+                    <div class="flex justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="#" class="text-slate-400 hover:text-accent2"><i data-lucide="linkedin"
+                                class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="group text-center">
+                    <div
+                        class="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-4 border-slate-100 dark:border-slate-800 shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop"
+                            alt="Outreach"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">David Okonjo</h3>
+                    <p class="text-teal-500 font-medium mb-2">Community Manager</p>
+                    <p class="text-sm text-slate-500 mb-4">Connecting the planetarium with the city.</p>
+                    <div class="flex justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="#" class="text-slate-400 hover:text-teal-500"><i data-lucide="linkedin"
+                                class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Section: Partners Grid -->
+    <section class="py-20 bg-slate-50 dark:bg-dark border-y border-slate-200 dark:border-slate-800">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-xl font-bold text-slate-400 uppercase tracking-widest mb-12">Supported By</h3>
+            <div
+                class="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Placeholder Logos using Text/Icons for simplicity -->
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-800 dark:text-white"><i
+                        class="fas fa-rocket text-4xl"></i> AeroSpace Corp</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-800 dark:text-white"><i
+                        class="fas fa-atom text-4xl"></i> SciTech Labs</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-800 dark:text-white"><i
+                        class="fas fa-university text-4xl"></i> State Univ</div>
+                <div class="flex items-center gap-2 text-2xl font-bold text-slate-800 dark:text-white"><i
+                        class="fas fa-lightbulb text-4xl"></i> Future Energy</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Section: Careers / Volunteer -->
+    <section class="py-20 relative overflow-hidden bg-gradient-to-br from-primary to-darker text-white">
+        <!-- Background Elements -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-accent/10 skew-x-12 transform origin-top-right"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+            <div class="md:w-3/5">
+                <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6">Join the Crew</h2>
+                <p class="text-lg text-slate-200 mb-8">
+                    We are always looking for passionate individuals to join our team. Whether you're an educator,
+                    technician, or customer service star, there's a place for you here.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#"
+                        class="px-8 py-3 bg-white text-primary font-bold rounded-lg shadow-lg hover:bg-slate-100 transition-colors">View
+                        Openings</a>
+                    <a href="#"
+                        class="px-8 py-3 bg-transparent border border-white text-white font-bold rounded-lg hover:bg-white/10 transition-colors">Volunteer
+                        Program</a>
+                </div>
+            </div>
+            <div class="md:w-2/5 p-8 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20">
+                <h3 class="font-bold text-xl mb-4 text-accent">Current Opportunities</h3>
+                <ul class="space-y-3">
+                    <li class="flex justify-between items-center border-b border-white/10 pb-2">
+                        <span>Planetarium Presenter</span>
+                        <span class="text-xs bg-white/20 px-2 py-1 rounded">Part-time</span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-white/10 pb-2">
+                        <span>Gift Shop Associate</span>
+                        <span class="text-xs bg-white/20 px-2 py-1 rounded">Full-time</span>
+                    </li>
+                    <li class="flex justify-between items-center border-b border-white/10 pb-2">
+                        <span>AV Technician</span>
+                        <span class="text-xs bg-white/20 px-2 py-1 rounded">Contract</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-6">
+                        <div
+                            class="w-8 h-8 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white text-xs">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="font-brand font-bold text-xl text-white uppercase">Cosmic<span
+                                class="text-accent">Dome</span></span>
+                    </a>
+                    <p class="text-sm leading-relaxed mb-6 text-slate-400">
+                        Inspiring wonder and curiosity through immersive space experiences and education.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Visit</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="ticket-purchase.html" class="hover:text-accent transition-colors">Buy Tickets</a>
+                        </li>
+                        <li><a href="shows-schedule.html" class="hover:text-accent transition-colors">Show Schedule</a>
+                        </li>
+                        <li><a href="visit-info.html" class="hover:text-accent transition-colors">Directions &
+                                Parking</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Learn</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="education.html" class="hover:text-accent transition-colors">School Programs</a>
+                        </li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Astronomy Camp</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6">Contact</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-3 text-accent"></i> 123
+                            Cosmic Way, Galaxy City</li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-accent"></i>
+                            info@planetarium.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+                <div class="mb-4 md:mb-0">&copy; 2024 CosmicDome Planetarium. All rights reserved.</div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
